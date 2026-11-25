@@ -227,6 +227,7 @@ model Companies {
 
   companyHasAssetsTypes CompanyHasAssetsTypes[]
   companyEvaluations    CompanyEvaluations[]
+  companyHasConditions  CompanyHasConditions[]
 
   createdBy   Users?  @relation("createdCompanies", fields: [createdById], references: [id], onDelete: Cascade)
   createdById String? @map("created_by_id")
@@ -400,4 +401,38 @@ model NeedsTypes {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("needs_types")
+}
+
+enum StockInssuancePeriodicity {
+  MONTH @map("month")
+  YEAR  @map("year")
+}
+
+model StockInssuanceConditions {
+  id String @id @default(uuid())
+
+  name        String                    @unique @db.VarChar(50)
+  periodicity StockInssuancePeriodicity
+
+  CompanyHasConditions CompanyHasConditions[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("stock_inssuance_conditions")
+}
+
+model CompanyHasConditions {
+  id String @id @default(uuid())
+
+  company  Companies @relation(fields: [companyd], references: [id])
+  companyd String    @map("company_id")
+
+  stockInssuanceCondition   StockInssuanceConditions @relation(fields: [stockInssuanceConditionId], references: [id])
+  stockInssuanceConditionId String                   @map("stock_inssuance_condition_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("company_has_conditions")
 }

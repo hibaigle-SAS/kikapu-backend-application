@@ -18,6 +18,7 @@ import { ActionCategoriesModule } from './modules/action-categories/action-categ
 import { ActionsModule } from './modules/actions/actions.module';
 import { NeedsModule } from './modules/needs/needs.module';
 import { NeedTypesModule } from './modules/need-types/need-types.module';
+import { StockInssuanceConditionsModule } from './modules/stock-inssuance-conditions/stock-inssuance-conditions.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { NeedTypesModule } from './modules/need-types/need-types.module';
     ActionsModule,
     NeedsModule,
     NeedTypesModule,
+    StockInssuanceConditionsModule,
   ],
   providers: [JwtStrategy],
 })
