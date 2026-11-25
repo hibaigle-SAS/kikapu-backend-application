@@ -19,6 +19,7 @@ import { ActionsModule } from './modules/actions/actions.module';
 import { NeedsModule } from './modules/needs/needs.module';
 import { NeedTypesModule } from './modules/need-types/need-types.module';
 import { StockInssuanceConditionsModule } from './modules/stock-inssuance-conditions/stock-inssuance-conditions.module';
+import { CompanyHasConditionsModule } from './modules/company-has-conditions/company-has-conditions.module';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { StockInssuanceConditionsModule } from './modules/stock-inssuance-condit
     NeedsModule,
     NeedTypesModule,
     StockInssuanceConditionsModule,
+    CompanyHasConditionsModule,
   ],
   providers: [JwtStrategy],
 })

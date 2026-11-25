@@ -434,5 +434,6 @@ model CompanyHasConditions {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@unique([companyd, stockInssuanceConditionId])
   @@map("company_has_conditions")
 }
