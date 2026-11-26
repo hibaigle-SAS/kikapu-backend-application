@@ -1,4 +1,11 @@
-import { Controller, Get, ParseIntPipe, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  ParseUUIDPipe,
+  Query,
+} from '@nestjs/common';
 import { OperationTypesService } from './operation-types.service';
 import { ApiOperation } from '@nestjs/swagger';
 
@@ -15,5 +22,13 @@ export class OperationTypesController {
     @Query('limit', new ParseIntPipe()) limit: number,
   ) {
     return this.operationTypesService.fetch(page, limit);
+  }
+
+  @ApiOperation({
+    summary: 'This API fetches a given operation type by its id',
+  })
+  @Get(':id')
+  fetchbById(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.operationTypesService.fetchbById(id);
   }
 }
