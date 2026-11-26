@@ -14,11 +14,12 @@ import {
 import { StockInssuanceConditionsService } from './stock-inssuance-conditions.service';
 import { CreateStockInssuanceDto } from './dto/create-stock-inssuance-condition.dto';
 import { UpdateStockInssuanceDto } from './dto';
-import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtGuard } from '../auth/guard';
 
 @ApiBearerAuth('access-token')
 @UseGuards(JwtGuard)
+@ApiTags("StockInssuanceConditions / Condition d'émission d'actions")
 @Controller('stock-inssuance-conditions')
 export class StockInssuanceConditionsController {
   constructor(

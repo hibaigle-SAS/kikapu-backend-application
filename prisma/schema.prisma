@@ -35,6 +35,7 @@ model Users {
   userPermissions        UserPermissions[] @relation("userPermissions")
   userPermissionsCreated UserPermissions[] @relation("userPermissionsCreated")
   currencies             Currencies[]
+  operationTypes         OperationTypes[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -436,4 +437,21 @@ model CompanyHasConditions {
 
   @@unique([companyd, stockInssuanceConditionId])
   @@map("company_has_conditions")
+}
+
+model OperationTypes {
+  id String @id @default(uuid())
+
+  numberOfActions Int
+  valueOfActions  Float
+  designation     String  @db.VarChar(100)
+  validated       Boolean
+
+  createdBy   Users?  @relation(fields: [createdById], references: [id])
+  createdById String? @map("created_by_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("operation_types")
 }
