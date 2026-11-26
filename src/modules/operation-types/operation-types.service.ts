@@ -1,6 +1,10 @@
 import { DatabaseService } from '@/database/database.service';
 import { Injectable, Logger } from '@nestjs/common';
 import { CreateOperationTypeDto } from './dto';
+import {
+  UpdateOperationTypeDetailDto,
+  UpdateOperationTypeDto,
+} from './dto/update-operation-type.dto';
 
 @Injectable()
 export class OperationTypesService {
@@ -34,9 +38,24 @@ export class OperationTypesService {
 
   async create(dto: CreateOperationTypeDto) {
     try {
+      const { details, ...operationTypeFields } = dto;
+
       const result = await this.databaseService.operationTypes.create({
-        data: dto,
+        data: {
+          ...operationTypeFields,
+          // If the client sends a date string, Prisma accepts it and converts
+          // to DateTime automatically — no manual `new Date(...)` needed.
+          operationTypeDetails: {
+            create: details.map((d) => ({
+              expirationDate: new Date(d.expirationDate),
+            })),
+          },
+        },
+        include: {
+          operationTypeDetails: true, // return the created details too
+        },
       });
+
       return result;
     } catch (error) {
       this.logger.error(error);
@@ -44,25 +63,42 @@ export class OperationTypesService {
     }
   }
 
-  async update(id: string, dto: CreateOperationTypeDto) {
+  async update(id: string, dto: UpdateOperationTypeDto) {
     try {
-      const {
-        createdById,
-        designation,
-        numberOfActions,
-        validated,
-        valueOfActions,
-      } = dto;
+      const { details, ...operationTypeFields } = dto;
+
+      // Split details into "existing" and "new"
+      const toUpdate = (details ?? []).filter(
+        (d) => !!d.id,
+      ) as (UpdateOperationTypeDetailDto & { id: string })[];
+      const toCreate = (details ?? []).filter((d) => !d.id);
+
       const result = await this.databaseService.operationTypes.update({
-        data: {
-          ...(createdById !== undefined && { createdById }),
-          ...(designation !== undefined && { designation }),
-          ...(numberOfActions !== undefined && { numberOfActions }),
-          ...(validated !== undefined && { validated }),
-          ...(valueOfActions !== undefined && { valueOfActions }),
-        },
         where: { id },
+        data: {
+          ...operationTypeFields,
+
+          ...(details !== undefined && {
+            operationTypeDetails: {
+              // Remove all details not in the payload
+              deleteMany: {
+                id: { notIn: toUpdate.map((d) => d.id) },
+              },
+              // Update the ones that stayed
+              update: toUpdate.map((d) => ({
+                where: { id: d.id },
+                data: { expirationDate: new Date(d.expirationDate) },
+              })),
+              // Create the brand new ones
+              create: toCreate.map((d) => ({
+                expirationDate: new Date(d.expirationDate),
+              })),
+            },
+          }),
+        },
+        include: { operationTypeDetails: true },
       });
+
       return result;
     } catch (error) {
       this.logger.error(error);

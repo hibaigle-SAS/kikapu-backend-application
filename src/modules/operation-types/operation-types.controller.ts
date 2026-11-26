@@ -8,13 +8,17 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
   ValidationPipe,
 } from '@nestjs/common';
 import { OperationTypesService } from './operation-types.service';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { CreateOperationTypeDto } from './dto';
 import { UpdateOperationTypeDto } from './dto/update-operation-type.dto';
+import { JwtGuard } from '../auth/guard';
 
+@ApiBearerAuth('access-token')
+@UseGuards(JwtGuard)
 @Controller('operation-types')
 export class OperationTypesController {
   constructor(private readonly operationTypesService: OperationTypesService) {}

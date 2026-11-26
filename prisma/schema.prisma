@@ -450,8 +450,49 @@ model OperationTypes {
   createdBy   Users?  @relation(fields: [createdById], references: [id])
   createdById String? @map("created_by_id")
 
+  operationTypeDetails       OperationTypeDetails[]
+  operationTypeHasConditions OperationTypeHasConditions[]
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("operation_types")
+}
+
+model OperationTypeDetails {
+  id String @id @default(uuid())
+
+  expirationDate DateTime @map("expiration_date")
+
+  operationType   OperationTypes? @relation(fields: [operationTypeId], references: [id])
+  operationTypeId String?         @map("operation_type_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("operation_type_details")
+}
+
+model OperationTypeConditions {
+  id                         String                       @id @default(uuid())
+  name                       String                       @unique @db.VarChar(100)
+  operationTypeHasConditions OperationTypeHasConditions[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("operation_type_conditions")
+}
+
+model OperationTypeHasConditions {
+  id String @id @default(uuid())
+
+  createdAt                DateTime                 @default(now()) @map("created_at")
+  updatedAt                DateTime                 @updatedAt @map("updated_at")
+  operationTypeCondition   OperationTypeConditions? @relation(fields: [operationTypeConditionId], references: [id])
+  operationTypeConditionId String?                  @map("operation_type_condition_id")
+  operationType            OperationTypes?          @relation(fields: [operationTypeId], references: [id])
+  operationTypeId          String?                  @map("operation_type_id")
+
+  @@map("operation_type_has_conditions")
 }
