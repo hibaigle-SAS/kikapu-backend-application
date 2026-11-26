@@ -1,13 +1,17 @@
 import {
+  Body,
   Controller,
   Get,
   Param,
   ParseIntPipe,
   ParseUUIDPipe,
+  Post,
   Query,
+  ValidationPipe,
 } from '@nestjs/common';
 import { OperationTypesService } from './operation-types.service';
 import { ApiOperation } from '@nestjs/swagger';
+import { CreateOperationTypeDto } from './dto';
 
 @Controller('operation-types')
 export class OperationTypesController {
@@ -30,5 +34,13 @@ export class OperationTypesController {
   @Get(':id')
   fetchbById(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.operationTypesService.fetchbById(id);
+  }
+
+  @ApiOperation({
+    summary: 'This API creates operation types',
+  })
+  @Post()
+  create(@Body(ValidationPipe) dto: CreateOperationTypeDto) {
+    return this.operationTypesService.create(dto);
   }
 }
