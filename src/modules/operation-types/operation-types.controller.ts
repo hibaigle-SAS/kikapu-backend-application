@@ -6,12 +6,14 @@ import {
   ParseIntPipe,
   ParseUUIDPipe,
   Post,
+  Put,
   Query,
   ValidationPipe,
 } from '@nestjs/common';
 import { OperationTypesService } from './operation-types.service';
 import { ApiOperation } from '@nestjs/swagger';
 import { CreateOperationTypeDto } from './dto';
+import { UpdateOperationTypeDto } from './dto/update-operation-type.dto';
 
 @Controller('operation-types')
 export class OperationTypesController {
@@ -42,5 +44,16 @@ export class OperationTypesController {
   @Post()
   create(@Body(ValidationPipe) dto: CreateOperationTypeDto) {
     return this.operationTypesService.create(dto);
+  }
+
+  @ApiOperation({
+    summary: 'This API updates operation types',
+  })
+  @Put(':id')
+  update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(ValidationPipe) dto: UpdateOperationTypeDto,
+  ) {
+    return this.operationTypesService.update(id, dto);
   }
 }
